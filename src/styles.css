@@ -1,0 +1,555 @@
+:root {
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --ink: #1f1a14;
+  --muted: #4e463c;
+  --line: #e3d7c6;
+  --green: #14532d;
+  --green-soft: #e7f3ec;
+  --amber: #7a3e0c;
+  --amber-soft: #fbf4e8;
+  --red: #9b1c1c;
+  --focus: #14603d;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", "Liberation Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  border-top: 8px solid var(--green);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #d7efe2;
+}
+
+.page {
+  width: min(760px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding:
+    28px
+    max(18px, env(safe-area-inset-right))
+    calc(36px + env(safe-area-inset-bottom))
+    max(18px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+header {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lede {
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+.month {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.example-note {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px dashed #cbbba4;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  gap: 18px;
+}
+
+.banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fde8e8;
+  color: var(--red);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+
+.stat + .stat {
+  border-top: 1px solid var(--line);
+}
+
+.stat strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stat-highlight strong {
+  color: var(--amber);
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+}
+
+.panel-head {
+  display: grid;
+  gap: 2px;
+}
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.section-help,
+.empty-copy,
+.help,
+footer,
+.meta,
+.when {
+  color: var(--muted);
+}
+
+.section-help,
+.help,
+.empty-copy {
+  font-size: 0.92rem;
+}
+
+.soon-list,
+.bills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.soon-list {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid #c47d2d;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.soon-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 12px 14px;
+  align-items: center;
+}
+
+.soon-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.soon-name {
+  font-weight: 700;
+}
+
+.soon-when {
+  grid-column: 1;
+  color: var(--amber);
+  font-size: 0.92rem;
+}
+
+.soon-amount {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.empty-copy {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.list-head .primary {
+  margin-left: auto;
+}
+
+.bills {
+  display: grid;
+  gap: 10px;
+}
+
+.bill {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px 12px;
+  align-items: start;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.bill.is-soon {
+  background: var(--amber-soft);
+  border-color: #ead3ae;
+}
+
+.bill.is-paid {
+  background: #f7f4ee;
+}
+
+.paid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.paid input,
+.form label.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
+
+.bill-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bill-title h3 {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.meta,
+.when {
+  font-size: 0.92rem;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3ddc0;
+  color: #6b3a0a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.amount {
+  margin: 0;
+  min-width: 5.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.bill.is-paid .amount {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.actions button,
+.text-button,
+.form-actions button,
+.primary,
+.empty button,
+.restore-confirm button {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px 14px;
+}
+
+.actions button {
+  background: transparent;
+}
+
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fffaf3;
+  font-weight: 600;
+}
+
+.danger {
+  color: var(--red);
+}
+
+.confirm-copy {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+footer {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.92rem;
+}
+
+.text-button {
+  justify-self: start;
+  background: transparent;
+}
+
+.restore-confirm {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.bill-dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(31, 26, 20, 0.18);
+}
+
+.bill-dialog::backdrop {
+  background: rgba(31, 26, 20, 0.45);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.form h2 {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #d9cdb8;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 400;
+}
+
+input::placeholder {
+  color: #8a7d6d;
+}
+
+.form label.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.field-error {
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.help {
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (hover: hover) {
+  .actions button:hover,
+  .text-button:hover,
+  .form-actions button:hover,
+  .empty button:hover,
+  .restore-confirm button:hover {
+    background: rgba(31, 26, 20, 0.06);
+  }
+
+  button.primary:hover,
+  .form-actions button.primary:hover,
+  .restore-confirm button.primary:hover {
+    background: #3a3128;
+    color: #fffaf3;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat + .stat {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .soon-list li {
+    grid-template-columns: 1.2fr 1.4fr auto;
+  }
+
+  .soon-when {
+    grid-column: auto;
+  }
+
+  .soon-amount {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
